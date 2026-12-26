@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Áurea, Luz de Esperanza</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d4a017">
+<style>
+body{font-family:Arial;background:#fff8e7;text-align:center;padding:18px;color:#4a3500}
+h1{color:#b8860b;font-size:44px;margin:5px}
+button{color:white;border:0;padding:14px;border-radius:30px;margin:5px;font-size:16px;width:42%}
+.tarjeta{background:white;padding:22px;border-radius:20px;margin-top:18px;box-shadow:0 4px 15px #0002}
+</style></head><body>
+<h1>✨ Áurea ✨</h1>
+<p><b>Luz de Esperanza</b><br>Pasajes bíblicos y música cristiana</p>
+<button style="background:#d4a017" onclick="ver('esperanza')">🌅 Esperanza</button>
+<button style="background:#2e9e5b" onclick="ver('salud')">💚 Salud</button>
+<button style="background:#3a7bd5" onclick="ver('consuelo')">💙 Consuelo</button>
+<button style="background:#7d4fc9" onclick="ver('fortaleza')">💜 Fortaleza</button>
+<div class="tarjeta">
+<p id="pasaje" style="font-size:20px"></p>
+<b id="cita"></b><br><br>
+<button style="background:#25D366;width:80%" onclick="compartir()">Compartir por WhatsApp</button>
+</div>
+<div class="tarjeta">
+<h3>🎵 Música cristiana</h3>
+<button style="background:#e84393;width:80%" onclick="window.open('https://www.youtube.com/results?search_query=alabanzas+cristianas')">▶ Alabanzas</button>
+<button style="background:#e67e22;width:80%" onclick="window.open('https://www.youtube.com/results?search_query=musica+cristiana+de+adoracion')">▶ Adoración</button>
+</div>
+<script>
+const datos={
+esperanza:[["Los que esperan a Jehová tendrán nuevas fuerzas.","Isaías 40:31"],["Alégrense en la esperanza.","Romanos 12:12"]],
+salud:[["Yo soy Jehová tu sanador.","Éxodo 15:26"],["Por su llaga fuimos nosotros curados.","Isaías 53:5"]],
+consuelo:[["Jehová es mi pastor; nada me faltará.","Salmos 23:1"],["Venid a mí todos los que estáis trabajados y cargados.","Mateo 11:28"]],
+fortaleza:[["Todo lo puedo en Cristo que me fortalece.","Filipenses 4:13"],["Esfuérzate y sé valiente.","Josué 1:9"]]
+};
+let actual="";
+function ver(t){let lista=datos[t];let p=lista[Math.floor(Math.random()*lista.length)];actual='"'+p[0]+'" '+p[1];document.getElementById("pasaje").innerText='"'+p[0]+'"';document.getElementById("cita").innerText=p[1];}
+function compartir(){window.open("https://wa.me/?text="+encodeURIComponent(actual+"\n✨ Áurea, Luz de Esperanza ✨"));}
+ver("esperanza");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
